@@ -1,4 +1,15 @@
-# AI-Powered Web Scraping Agent with Natural Language Instructions (AI Travel Planner 🌎✈️)
+# AI Web Research & Data Extraction Agent
+
+A natural-language research prototype that combines web search, scraping and AI assistants to collect and summarize information. Travel planning is the demonstration use case.
+
+## Project scope
+
+Potential applications include market research, product research and structured data collection. These are adaptation opportunities, not existing client deployments.
+
+The implementation notes below describe the original project. Setup and live performance have not been independently retested during this documentation update.
+
+---
+
 
 This project demonstrates an advanced AI-powered web scraping agent that uses natural language instructions to gather data from the web. The agent leverages a combination of real-time and historical data to provide contextual, personalized, and relevant insights based on user input. It uses Large Language Models (LLMs), web scraping techniques, and automated browser interaction to fulfill various tasks, such as finding information, gathering statistics, and extracting data from different online sources.
 
