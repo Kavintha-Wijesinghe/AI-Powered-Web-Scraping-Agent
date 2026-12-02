@@ -1,90 +1,109 @@
 # AI Web Research & Data Extraction Agent
 
-A natural-language research prototype that combines web search, scraping and AI assistants to collect and summarize information. Travel planning is the demonstration use case.
+**Natural-language research, browser automation and structured data collection with Python.**
 
-## Project scope
+An AI-powered travel research prototype that translates user instructions into flight and hotel searches, presents results in a Streamlit interface and supports follow-up research. The same engineering approach can be adapted to authorized product research, market analysis and business data collection.
 
-Potential applications include market research, product research and structured data collection. These are adaptation opportunities, not existing client deployments.
+## Capabilities
 
-The implementation notes below describe the original project. Setup and live performance have not been independently retested during this documentation update.
+| Capability | Demonstrated use |
+| --- | --- |
+| Natural-language input | Extract travel dates, destination and preferences |
+| Automated data collection | Flight and hotel search tasks |
+| Research assistant | Follow-up questions and contextual summaries |
+| Asynchronous task tracking | Poll backend task status and display progress |
+| Interactive frontend | Streamlit search, results and research views |
 
----
+## System architecture
 
-
-This project demonstrates an advanced AI-powered web scraping agent that uses natural language instructions to gather data from the web. The agent leverages a combination of real-time and historical data to provide contextual, personalized, and relevant insights based on user input. It uses Large Language Models (LLMs), web scraping techniques, and automated browser interaction to fulfill various tasks, such as finding information, gathering statistics, and extracting data from different online sources.
-
-## Features
-
-### 🔍 Smart Web Scraping
-- Single-input natural language processing for web scraping tasks
-- Intelligent parsing of user instructions and data requirements
-- Real-time scraping from various websites
-- Progress tracking for scraping operations
-
-### 🤖 AI-Powered Assistants
-- **Scraping Assistant**: Helps with extracting specific data or information from the web
-- **Research Assistant**: Provides insights and context on scraped data
-- Integration with web scraping tools to gather real-time data from multiple sources
-
-### 📊 Data Collection & Insights
-- Extraction of detailed information from websites
-- Summarized results from gathered data
-- Contextual insights and reports based on scraped content
-- Extraction of structured data for further analysis
-
-### 💬 Interactive Chat Interface
-- Natural conversation with AI assistants
-- Suggested prompts for easy starting points
-- Context-aware responses based on web scraping tasks
-- Rich formatting for clear information display
-
-## Technical Stack
-
-- **Frontend**: Streamlit
-- **Language Models**: Ollama/Claude
-- **Web Scraping Tools**: BrightData, BeautifulSoup, Selenium
-- **Search**: DuckDuckGo API
-- **Data Storage**: JSON + Vector Database
-- **Web Data (Realtime, Datasets, Scraping)**: BrightData
-
-## Getting Started
-
-1. **Install Dependencies**
-```bash
-pip install -r requirements.txt
+```mermaid
+flowchart TD
+    U[User instructions] --> F[Streamlit frontend]
+    F --> P[Travel preference extraction]
+    P --> A[Flask API]
+    A --> T[Background search tasks]
+    T --> S[Flight scraper]
+    T --> H[Bright Data hotel integration]
+    T --> R[Task results and status]
+    R --> F
+    F --> L[AI summary and research assistants]
+    L --> O[Results and follow-up research]
 ```
 
-2. **Environment Setup**
+This diagram summarizes the inspected frontend and backend entry points; it is not a live execution trace.
+
+## Example workflow
+
+1. Describe a trip using natural language.
+2. Review the parsed dates, destination and preferences.
+3. Submit flight and hotel searches.
+4. Follow task progress and inspect results.
+5. Ask follow-up questions through the research assistant.
+
+## Technology stack
+
+- Python, Streamlit, Flask, Waitress
+- LangChain, OpenAI/Ollama and Claude-related configuration
+- Selenium/Playwright and Bright Data web data tooling
+- DuckDuckGo search, ChromaDB and JSON-oriented data handling
+
+The dependency list includes several optional or supporting libraries; not every library is necessarily used in every execution path.
+
+## Key files and API
+
+| File | Responsibility |
+| --- | --- |
+| [frontend/frontend.py](frontend/frontend.py) | Search UI, session state, results and research chat |
+| [backend/app.py](backend/app.py) | Flask endpoints and background flight/hotel tasks |
+| [requirements.txt](requirements.txt) | Python dependencies |
+| [sample.env](sample.env) | Environment configuration template |
+
+| Method | Endpoint |
+| --- | --- |
+| POST | /search_flights |
+| POST | /search_hotels |
+| GET | /task_status/{task_id} |
+
+## Local setup
+
+Clone the repository and create a Python virtual environment.
+
 ```bash
-# Create a .env file with necessary API keys and configurations
-cp sample.env .env
+git clone https://github.com/Kavintha-Wijesinghe/AI-Powered-Web-Scraping-Agent.git
+cd AI-Powered-Web-Scraping-Agent
+python -m venv .venv
 ```
 
-3. **Initialize the Application**
+Activate the environment (PowerShell: `.\.venv\Scripts\Activate.ps1`; macOS/Linux: `source .venv/bin/activate`).
+
 ```bash
-cd frontend
-streamlit run frontend.py
+python -m pip install -r requirements.txt
 ```
 
-4. **Run the Backend**
+Copy `sample.env` to a local `.env` and configure the required provider credentials: `OPENAI_API_KEY`, `BRIGHTDATA_API_KEY`, `BRIGHTDATA_WSS_URL`, `ANTHROPIC_API_KEY` as applicable. Do not commit real credentials. Check browser/provider prerequisites for your chosen execution path.
+
+Start the backend in one terminal:
+
 ```bash
 cd backend
 python app.py
 ```
 
-## Usage
+From the repository root in a second terminal:
 
-1. **Provide Travel Instructions**
-   - Simply describe your trip using natural language.
-   - Example: `I want to visit Bangkok from New York between July 1st and July 10th`
+```bash
+cd frontend
+streamlit run frontend.py
+```
 
-2. **Explore Your Results**
-   - View available flight options and their pricing.
-   - Discover hotel suggestions based on your preferences.
-   - Browse local restaurant recommendations.
+## Business adaptation opportunities
 
-3. **Get Local Insights**
-   - Chat with the Research Assistant for insights on nearby attractions.
-   - Receive personalized restaurant suggestions.
-   - Learn about local customs, culture, and useful travel tips.
+Market research, product information extraction and custom research workflows are potential extensions, not claims of existing client deployments.
 
+## Validation and responsible use
+
+- Verify provider credentials, browser dependencies and API connectivity before running.
+- Compare extracted results with their source pages and timestamp price or availability observations.
+- Respect website terms, access controls, applicable privacy rules and rate limits.
+- Live performance, extraction accuracy and current dependency compatibility have not been independently retested.
+- Production deployment would require durable task storage, authentication, retries, monitoring and source-specific validation.
